@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<!--    text size-->
+    <dimen name="settings_title_size">24sp</dimen>
+    <dimen name="key_text_size">18sp</dimen>
+<!--    end text size-->
+<!--    view component size-->
+    <dimen name="toolbar_size">24dp</dimen>
+    <dimen name="key_blank_width">5dp</dimen>
+    <dimen name="key_width">26dp</dimen>
+    <dimen name="key_height">60dp</dimen>
+    <dimen name="key_hint_upper_width">13dp</dimen>
+    <dimen name="key_hint_upper_height">30dp</dimen>
+    <dimen name="space_between_lines">2dp</dimen>
+<!--    end view component size-->
+</resources>
