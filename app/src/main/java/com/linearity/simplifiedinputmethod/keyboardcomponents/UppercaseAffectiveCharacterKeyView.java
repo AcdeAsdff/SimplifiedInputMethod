@@ -10,57 +10,51 @@ import androidx.annotation.Nullable;
 
 import com.linearity.simplifiedinputmethod.R;
 
-public class EnglishCharacterKeyView extends LinearLayout {
+public class UppercaseAffectiveCharacterKeyView extends LinearLayout {
 
-    private TextView textHints;
-    private TextView textHintsUpper;
+    protected @Nullable TextView textHints;
 
-    public EnglishCharacterKeyView(Context context) {
+    public UppercaseAffectiveCharacterKeyView(Context context) {
         super(context);
         init(context);
     }
 
-    public EnglishCharacterKeyView(Context context, @Nullable AttributeSet attrs) {
+    public UppercaseAffectiveCharacterKeyView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         init(context);
     }
 
-    public EnglishCharacterKeyView(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+    protected void init(Context context) {
+        setOrientation(HORIZONTAL);
+        LayoutInflater.from(context).inflate(getLayoutID(), this, true);
+        textHints = findViewById(R.id.text_hints);
+    }
+
+    public UppercaseAffectiveCharacterKeyView(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init(context);
     }
 
-    public EnglishCharacterKeyView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+    public UppercaseAffectiveCharacterKeyView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
         init(context);
     }
 
-    private void init(Context context) {
-        setOrientation(HORIZONTAL);
-        LayoutInflater.from(context).inflate(R.layout.english_keyboard_character_key_view, this, true);
-        textHints = findViewById(R.id.text_hints);
-        textHintsUpper = findViewById(R.id.text_hints_upper);
+    protected int getLayoutID(){
+        return R.layout.uppercase_affective_character_key_view;
     }
 
     public void setText(CharSequence text) {
-        if (textHints != null) {
+        if (textHints != null){
             textHints.setText(text);
         }
     }
 
-    public void setUpperText(CharSequence text){
-        if (textHintsUpper != null){
-            textHintsUpper.setText(text);
-        }
-    }
 
     public CharSequence getText() {
-        return textHints != null ? textHints.getText() : null;
+        return textHints == null ? "" :textHints.getText();
     }
 
-    public CharSequence getTextUpper() {
-        return textHintsUpper != null ? textHintsUpper.getText() : null;
-    }
 
     @Override
     public boolean performClick() {
@@ -76,6 +70,6 @@ public class EnglishCharacterKeyView extends LinearLayout {
         return uppercaseChangedListener;
     }
     public interface OnUppercaseChangedListener{
-        void onUppercaseChanged(EnglishCharacterKeyView v,boolean isUppercase);
+        void onUppercaseChanged(UppercaseAffectiveCharacterKeyView v, boolean isUppercase);
     }
 }
