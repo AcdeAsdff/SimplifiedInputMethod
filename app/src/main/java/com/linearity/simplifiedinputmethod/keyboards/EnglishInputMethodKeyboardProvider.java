@@ -6,7 +6,6 @@ import static com.linearity.simplifiedinputmethod.keyboardcomponents.EnglishChar
 import static com.linearity.simplifiedinputmethod.keyboardcomponents.TopNumberKey.TOP_KEY_CHARACTERS;
 import static com.linearity.simplifiedinputmethod.keyboardcomponents.Utils.getEmptyWeakRef;
 
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -36,9 +35,17 @@ public class EnglishInputMethodKeyboardProvider extends InputMethodKeyboardProvi
     protected Set<ComposingRecommendWordsUpdateAffectiveKeyView> needUpdateRecommendComposingViews = Collections.newSetFromMap(new WeakHashMap<>());
 
     @Override
-    public KeyboardLayout getKeyboardLayout(ViewGroup containerView) {
-        var keyboardLayout = LayoutInflater.from(containerView.getContext())
-                .inflate(R.layout.english_26_characters_keyboard_layout, containerView, false);
+    public int getKeyboardLayoutID() {
+        return R.layout.english_26_characters_keyboard_layout;
+    }
+
+    @Override
+    public String getInputMethodHint(){
+        return "English";
+    }
+
+    @Override
+    public void initKeyboardLayoutMain(ViewGroup containerView, KeyboardLayout keyboardLayout) {
         initKeys(keyboardLayout);
         needUpdateComposingViews.clear();
         {
@@ -55,7 +62,6 @@ public class EnglishInputMethodKeyboardProvider extends InputMethodKeyboardProvi
             needUpdateRecommendComposingViews.add(composingRecommendedWordsUpdateAffectiveView);
             toolbar_or_text_line.addView(composingRecommendedWordsUpdateAffectiveView);
         }
-        return (KeyboardLayout) keyboardLayout;
     }
 
     protected void initKeys(View view) {
@@ -119,8 +125,6 @@ public class EnglishInputMethodKeyboardProvider extends InputMethodKeyboardProvi
     }
 
     protected WeakReference<UppercaseKey> uppercaseKeyRef = getEmptyWeakRef();
-
-    protected WeakReference<EnglishInputMethodKeyboardProvider> selfWeakRef = new WeakReference<>(this);
 
     public void onUppercaseStateChanged() {
         for (var view : needUpdateCaseKeys) {

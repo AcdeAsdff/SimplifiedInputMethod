@@ -31,22 +31,22 @@ public class UppercaseKey extends UppercaseAffectiveCharacterKeyViewToolKey {
     @Override
     public void setKeyboardProviderRef(@NonNull WeakReference<? extends InputMethodKeyboardProvider> keyboardProviderRef) {
         super.setKeyboardProviderRef(keyboardProviderRef);
-
-        setOnClickListener(v -> {
-            var view = (UppercaseKey) v;
-            var keyboardProvider = view.keyboardProviderRef.get();
-
-            if (keyboardProvider != null) {
-                keyboardProvider.setUpper(!keyboardProvider.isUpper());
-                boolean isUpper = keyboardProvider.isUpper();
-                view.setText(isUpper ? "↑" : "↓");
-                keyboardProvider.onUppercaseStateChanged();
-            }
-        });
+        setOnClickListener(UPPERCASE_KEY_ON_CLICK_LISTENER);
         setOnLongClickListener(v -> true);
         var provider = keyboardProviderRef.get();
         if (provider != null){
             setText(provider.isUpper() ? "↑" : "↓");
         }
     }
+    public static final OnClickListener UPPERCASE_KEY_ON_CLICK_LISTENER = v -> {
+        var view = (UppercaseKey) v;
+        var keyboardProvider = view.keyboardProviderRef.get();
+
+        if (keyboardProvider != null) {
+            keyboardProvider.setUpper(!keyboardProvider.isUpper());
+            boolean isUpper = keyboardProvider.isUpper();
+            view.setText(isUpper ? "↑" : "↓");
+            keyboardProvider.onUppercaseStateChanged();
+        }
+    };
 }

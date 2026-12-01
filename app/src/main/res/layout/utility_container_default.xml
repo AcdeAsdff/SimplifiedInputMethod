@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UtilityContainerView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+
+    android:id="@+id/utility_container"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/key_height"
+    android:background="@color/miku_a80"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+
+    <LinearLayout
+        android:id="@+id/switch_to_signs_key_container"
+        android:layout_width="@dimen/larger_utility_key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@color/miku"
+        android:orientation="vertical" />
+
+    <View
+        android:layout_width="@dimen/space_between_utility_keys"
+        android:layout_height="@dimen/key_height" />
+    <com.linearity.simplifiedinputmethod.keyboardcomponents.DirectlyInputCommaKey
+        android:id="@+id/comma_key"
+        android:layout_width="@dimen/utility_key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@color/miku"
+        android:orientation="vertical" />
+
+    <View
+        android:layout_width="@dimen/space_between_utility_keys"
+        android:layout_height="@dimen/key_height" />
+
+    <com.linearity.simplifiedinputmethod.keyboardcomponents.DirectlyInputSpaceKey
+        android:orientation="horizontal"
+        android:id="@+id/space_key"
+        android:layout_width="@dimen/space_key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@color/miku"
+        />
+
+    <View
+        android:layout_width="@dimen/space_between_utility_keys"
+        android:layout_height="@dimen/key_height" />
+
+    <com.linearity.simplifiedinputmethod.keyboardcomponents.DirectlyInputPeriodKey
+        android:id="@+id/period_key"
+        android:layout_width="@dimen/utility_key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@color/miku"
+        android:orientation="vertical" />
+
+    <View
+        android:layout_width="@dimen/space_between_utility_keys"
+        android:layout_height="@dimen/key_height" />
+
+
+    <com.linearity.simplifiedinputmethod.keyboardcomponents.DirectlyInputNewLineKey
+        android:id="@+id/enter_key"
+        android:layout_width="@dimen/larger_utility_key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@color/miku"
+        android:orientation="vertical" />
+
+</com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UtilityContainerView>

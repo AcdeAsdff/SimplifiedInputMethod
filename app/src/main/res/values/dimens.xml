@@ -4,6 +4,7 @@
     <dimen name="settings_title_size">24sp</dimen>
     <dimen name="key_text_size">18sp</dimen>
     <dimen name="key_text_size_composing">24sp</dimen>
+    <dimen name="utility_text_size">36sp</dimen>
 <!--    end text size-->
 <!--    view component size-->
     <dimen name="toolbar_size">24dp</dimen>
@@ -17,5 +18,9 @@
     <dimen name="force_add_tool_key_size">6dp</dimen>
     <dimen name="composing_text_view_height">28dp</dimen>
     <dimen name="picking_word_min_width">48dp</dimen>
+    <dimen name="utility_key_width">32dp</dimen>
+    <dimen name="larger_utility_key_width">50dp</dimen>
+    <dimen name="space_between_utility_keys">8dp</dimen>
+    <dimen name="space_key_width">200dp</dimen>
     <!--    end view component size-->
 </resources>

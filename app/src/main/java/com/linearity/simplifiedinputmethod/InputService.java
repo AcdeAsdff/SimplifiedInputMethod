@@ -32,12 +32,16 @@ public class InputService extends InputMethodService {
     @Override
     public View onCreateInputView() {
         var layout = LayoutInflater.from(this).inflate(R.layout.keyboard_view, null);
-        var keyboardContainer = (LinearLayout)layout.findViewById(R.id.keyboard_container);
+        initKeyboardContainer(layout);
+        return layout;
+    }
+
+    protected void initKeyboardContainer(View layout) {
+        var keyboardContainer = (LinearLayout) layout.findViewById(R.id.keyboard_container);
         keyboardContainer.removeAllViews();
         var provider = getKeyboardProviderCurrent();
         provider.setInputService(this);
         keyboardContainer.addView(provider.getKeyboardLayout(keyboardContainer));
-        return layout;
     }
 
 //    public void handleSubmitString(String s){
