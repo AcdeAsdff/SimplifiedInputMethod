@@ -2,9 +2,11 @@ package com.linearity.simplifiedinputmethod;
 
 import android.content.Context;
 import android.util.AttributeSet;
-import android.widget.RelativeLayout;
+import android.widget.LinearLayout;
 
-public class KeyboardLayout extends RelativeLayout {
+import androidx.constraintlayout.widget.ConstraintLayout;
+
+public class KeyboardLayout extends LinearLayout {
     public KeyboardLayout(Context context) {
         super(context);
     }

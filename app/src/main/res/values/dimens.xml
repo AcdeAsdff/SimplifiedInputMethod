@@ -3,6 +3,7 @@
 <!--    text size-->
     <dimen name="settings_title_size">24sp</dimen>
     <dimen name="key_text_size">18sp</dimen>
+    <dimen name="key_text_size_composing">24sp</dimen>
 <!--    end text size-->
 <!--    view component size-->
     <dimen name="toolbar_size">24dp</dimen>
@@ -12,5 +13,9 @@
     <dimen name="key_hint_upper_width">13dp</dimen>
     <dimen name="key_hint_upper_height">30dp</dimen>
     <dimen name="space_between_lines">2dp</dimen>
-<!--    end view component size-->
+    <dimen name="divide_picking_words_width">15dp</dimen>
+    <dimen name="force_add_tool_key_size">6dp</dimen>
+    <dimen name="composing_text_view_height">28dp</dimen>
+    <dimen name="picking_word_min_width">48dp</dimen>
+    <!--    end view component size-->
 </resources>

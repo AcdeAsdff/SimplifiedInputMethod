@@ -8,6 +8,7 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UppercaseAffectiveCharacterKeyView;
 import com.linearity.simplifiedinputmethod.keyboards.InputMethodKeyboardProvider;
 
 import org.jetbrains.annotations.NotNull;
@@ -69,7 +70,7 @@ public class EnglishCharacterKey extends UppercaseAffectiveCharacterKeyView {
             var view = (EnglishCharacterKey) v;
             var provider = view.keyboardProviderRef.get();
             if (provider != null){
-                provider.handleSubmittedString(provider.getUppercaseState() ? view.characterUpper : view.character);
+                provider.handleSubmittedString(provider.getUppercaseStateWithUppercaseKeyPressedState() ? view.characterUpper : view.character);
             }
         }
     }
@@ -82,7 +83,7 @@ public class EnglishCharacterKey extends UppercaseAffectiveCharacterKeyView {
             var view = (EnglishCharacterKey) v;
             var provider = view.keyboardProviderRef.get();
             if (provider != null){
-                provider.handleSubmittedString(!provider.getUppercaseState() ? view.characterUpper : view.character);
+                provider.handleSubmittedString(!provider.getUppercaseStateWithUppercaseKeyPressedState() ? view.characterUpper : view.character);
             }
             return true;
         }

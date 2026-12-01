@@ -1,23 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.linearity.simplifiedinputmethod.KeyboardLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/a00">
+    android:background="@color/a00"
+    >
 
+
+    <LinearLayout
+        android:gravity="center"
+        android:id="@+id/show_composing_line"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/composing_text_view_height"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/all_keys"
+        app:layout_constraintLeft_toLeftOf="@id/all_keys"
+        />
     <LinearLayout
         android:id="@+id/all_keys"
         android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@color/miku_a80"
+        >
+        <LinearLayout
+            android:gravity="center"
+            android:id="@+id/toolbar_or_text_hint_line"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/key_height"
+            android:orientation="horizontal"
+            />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_between_lines"/>
         <LinearLayout
             android:gravity="center"
             android:id="@+id/characters_zero_line"
             android:layout_width="match_parent"
             android:layout_height="@dimen/key_height"
             android:orientation="horizontal"
-            >
-        </LinearLayout>
+            />
         <View
             android:layout_width="match_parent"
             android:layout_height="@dimen/space_between_lines"/>
@@ -27,8 +50,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/key_height"
             android:orientation="horizontal"
-            >
-        </LinearLayout>
+            />
         <View
             android:layout_width="match_parent"
             android:layout_height="@dimen/space_between_lines"/>
@@ -37,8 +59,7 @@
             android:id="@+id/characters_second_line"
             android:layout_width="match_parent"
             android:layout_height="@dimen/key_height"
-            android:orientation="horizontal">
-        </LinearLayout>
+            android:orientation="horizontal"/>
         <View
             android:layout_width="match_parent"
             android:layout_height="@dimen/space_between_lines"/>
@@ -47,8 +68,7 @@
             android:id="@+id/characters_third_line"
             android:layout_width="match_parent"
             android:layout_height="@dimen/key_height"
-            android:orientation="horizontal">
-        </LinearLayout>
+            android:orientation="horizontal"/>
         <View
             android:layout_width="match_parent"
             android:layout_height="@dimen/space_between_lines"/>

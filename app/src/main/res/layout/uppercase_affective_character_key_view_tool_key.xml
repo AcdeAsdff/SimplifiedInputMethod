@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    >
+
+    <View
+        android:layout_width="@dimen/key_blank_width"
+        android:layout_height="@dimen/key_height"/>
+
+    <View
+        android:background="@drawable/click_and_not_click_color_magenta"
+        android:layout_width="@dimen/force_add_tool_key_size"
+        android:layout_height="@dimen/key_height"
+        />
+    <RelativeLayout
+        android:id="@+id/key_view"
+        android:layout_width="@dimen/key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@drawable/click_and_not_click_color_magenta"
+        >
+        <TextView
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:gravity="center"
+            android:id="@+id/text_hints"
+            android:orientation="vertical"
+            android:layout_width="@dimen/key_width"
+            android:layout_height="@dimen/key_height"
+            android:textSize="@dimen/key_text_size"
+            android:textColor="@color/miku"
+            />
+
+    </RelativeLayout>
+
+    <View
+        android:background="@drawable/click_and_not_click_color_magenta"
+        android:layout_width="@dimen/force_add_tool_key_size"
+        android:layout_height="@dimen/key_height"
+        />
+    <View
+        android:layout_width="@dimen/key_blank_width"
+        android:layout_height="@dimen/key_height"/>
+</LinearLayout>

@@ -1,4 +1,4 @@
-package com.linearity.simplifiedinputmethod.keyboardcomponents;
+package com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -8,9 +8,7 @@ import androidx.annotation.Nullable;
 
 import com.linearity.simplifiedinputmethod.R;
 
-import org.jetbrains.annotations.NotNull;
-
-public class UppercaseAffectiveCharacterKeyViewWithUpperText extends UppercaseAffectiveCharacterKeyView{
+public abstract class UppercaseAffectiveCharacterKeyViewWithUpperText extends UppercaseAffectiveCharacterKeyView{
     protected @Nullable TextView textHintsUpper;
 
     public UppercaseAffectiveCharacterKeyViewWithUpperText(Context context) {

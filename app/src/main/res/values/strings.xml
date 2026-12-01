@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">SimplifiedInputMethod</string>
     <string name="settings_title">SimplifiedInputMethod-Settings</string>
+    <string name="divide">|</string>
 </resources>

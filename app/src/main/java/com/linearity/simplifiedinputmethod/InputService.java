@@ -40,13 +40,13 @@ public class InputService extends InputMethodService {
         return layout;
     }
 
-    public void handleSubmitString(String s){
-        var conn = getCurrentInputConnection();
-        conn.commitText(s,1);
-    }
-
-    public void handleBackspace() {
-        var conn = getCurrentInputConnection();
-        conn.deleteSurroundingText(1,0);
-    }
+//    public void handleSubmitString(String s){
+//        var conn = getCurrentInputConnection();
+//        conn.commitText(s,1);
+//    }
+//
+//    public void handleBackspace() {
+//        var conn = getCurrentInputConnection();
+//        conn.deleteSurroundingText(1,0);
+//    }
 }

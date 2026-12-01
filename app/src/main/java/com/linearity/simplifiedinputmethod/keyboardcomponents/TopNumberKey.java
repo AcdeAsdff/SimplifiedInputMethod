@@ -6,13 +6,17 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.IKeyboardProviderRequiredView;
+import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UppercaseAffectiveCharacterKeyView;
+import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UppercaseAffectiveCharacterKeyViewWithUpperText;
 import com.linearity.simplifiedinputmethod.keyboards.InputMethodKeyboardProvider;
 
 import java.lang.ref.WeakReference;
 
-public class TopNumberKey extends UppercaseAffectiveCharacterKeyViewWithUpperText {
+public class TopNumberKey extends UppercaseAffectiveCharacterKeyViewWithUpperText implements IKeyboardProviderRequiredView {
     public static final String[][] TOP_KEY_CHARACTERS = {
             {"`","~"},{"1","!"},{"2","@"}, {"3","#"},{"4","$"},
             {"5","%"}, {"6","^"}, {"7","&"}, {"8","*"}, {"9","("}, {"0",")"}
@@ -36,7 +40,8 @@ public class TopNumberKey extends UppercaseAffectiveCharacterKeyViewWithUpperTex
     }
 
     protected WeakReference<? extends InputMethodKeyboardProvider> keyboardProviderRef = KEYBOARD_PROVIDER_DEFAULT_WEAK_REF;
-    public void setKeyboardProviderRef(WeakReference<? extends InputMethodKeyboardProvider> keyboardProviderRef){
+    @Override
+    public void setKeyboardProviderRef(@NonNull WeakReference<? extends InputMethodKeyboardProvider> keyboardProviderRef){
         this.keyboardProviderRef = keyboardProviderRef;
 
         this.setOnUppercaseChangedListener(TopNumberKeyOnUppercaseChangedListener.INSTANCE);
@@ -60,7 +65,7 @@ public class TopNumberKey extends UppercaseAffectiveCharacterKeyViewWithUpperTex
             var view = (TopNumberKey) v;
             var provider = view.keyboardProviderRef.get();
             if (provider != null){
-                provider.handleSubmittedString(provider.getUppercaseState() ? view.bottomAndTopCharacters[1] : view.bottomAndTopCharacters[0]);
+                provider.handleSubmittedString(provider.getUppercaseStateWithUppercaseKeyPressedState() ? view.bottomAndTopCharacters[1] : view.bottomAndTopCharacters[0]);
             }
         }
     }
@@ -73,7 +78,7 @@ public class TopNumberKey extends UppercaseAffectiveCharacterKeyViewWithUpperTex
             var view = (TopNumberKey) v;
             var provider = view.keyboardProviderRef.get();
             if (provider != null){
-                provider.handleSubmittedString(!provider.getUppercaseState() ? view.bottomAndTopCharacters[1] : view.bottomAndTopCharacters[0]);
+                provider.handleSubmittedString(!provider.getUppercaseStateWithUppercaseKeyPressedState() ? view.bottomAndTopCharacters[1] : view.bottomAndTopCharacters[0]);
             }
             return true;
         }

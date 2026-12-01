@@ -34,6 +34,7 @@ android {
 
 dependencies {
     implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
 //    implementation(libs.appcompat)
 //    implementation(libs.material)
 //    testImplementation(libs.junit)

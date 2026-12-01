@@ -1,4 +1,4 @@
-package com.linearity.simplifiedinputmethod.keyboardcomponents;
+package com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts;
 
 import android.content.Context;
 import android.util.AttributeSet;
@@ -10,7 +10,7 @@ import androidx.annotation.Nullable;
 
 import com.linearity.simplifiedinputmethod.R;
 
-public class UppercaseAffectiveCharacterKeyView extends LinearLayout {
+public abstract class UppercaseAffectiveCharacterKeyView extends LinearLayout {
 
     protected @Nullable TextView textHints;
 

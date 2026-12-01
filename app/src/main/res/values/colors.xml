@@ -5,11 +5,16 @@
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
+    <color name="teal_700_a80">#80018786</color>
     <color name="teal_custom_1">#FF30c0b0</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="miku">#FF39c5bb</color>
     <color name="miku_a80">#8039c5bb</color>
     <color name="gray">#FF888888</color>
+    <color name="light_gray">#FFAAAAAA</color>
     <color name="a00">#00000000</color>
+    <color name="magenta">#FFE12885</color>
+    <color name="magenta_with_gray">#FFa41d61</color>
+    <color name="magenta2">#FFE43D82</color>
 </resources>
