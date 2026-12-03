@@ -5,17 +5,15 @@
     android:orientation="vertical">
 
     <LinearLayout
-        android:id="@+id/tool_bar"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/toolbar_size"
-        android:orientation="horizontal">
-
-    </LinearLayout>
-
-    <LinearLayout
         android:id="@+id/keyboard_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"/>
+        android:orientation="horizontal"
+        />
+    <com.linearity.simplifiedinputmethod.emojipickerviewcomponents.EmojiPickerView
+        android:id="@+id/emoji_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
 
 </RelativeLayout>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    >
+
+    <View
+        android:layout_width="@dimen/key_blank_width"
+        android:layout_height="@dimen/key_height"
+        />
+
+    <View
+        android:background="@drawable/click_and_not_click_color_magenta"
+        android:layout_width="@dimen/force_add_tool_key_size"
+        android:layout_height="@dimen/key_height"
+        />
+    <RelativeLayout
+        android:id="@+id/key_view"
+        android:layout_width="@dimen/key_width"
+        android:layout_height="@dimen/key_height"
+        android:background="@drawable/click_and_not_click_color_magenta"
+        >
+        <TextView
+            android:gravity="center"
+            android:foregroundGravity="center"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_above="@id/directly_input_hint"
+            android:id="@+id/long_click_emoji_hint"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/key_text_size_small"
+            android:textColor="@color/miku"
+            android:text="@string/comma_key_long_click_hint"
+            />
+        <TextView
+            android:layout_alignParentStart="true"
+            android:layout_above="@id/bottom_blank"
+            android:gravity="center"
+            android:foregroundGravity="center"
+            android:id="@+id/directly_input_hint"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/key_text_size"
+            android:textColor="@color/miku"
+            android:text="@string/comma_key_text"
+            />
+        <View
+            android:id="@+id/bottom_blank"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentBottom="true"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"/>
+
+    </RelativeLayout>
+
+    <View
+        android:background="@drawable/click_and_not_click_color_magenta"
+        android:layout_width="@dimen/force_add_tool_key_size"
+        android:layout_height="@dimen/key_height"
+        />
+    <View
+        android:layout_width="@dimen/key_blank_width"
+        android:layout_height="@dimen/key_height"/>
+</merge>

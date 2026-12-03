@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/key_height"
+    android:gravity="center"
+    android:layout_gravity="center"
+    android:orientation="horizontal"
+    android:background="@drawable/click_and_not_click_color_emoji_tab"
+    >
+
+    <View
+        android:layout_width="@dimen/divide_picking_words_width"
+        android:layout_height="@dimen/key_height"
+        />
+    <TextView
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/picking_emoji_tab_element_text_view"
+        android:layout_width="wrap_content"
+        android:minWidth="@dimen/picking_word_min_width"
+        android:layout_height="@dimen/key_height"
+        android:textSize="@dimen/key_text_size"
+        android:background="@color/a00"
+        android:textColor="@color/click_and_not_click_text_color_emoji_tab"
+        >
+    </TextView>
+    <View
+        android:layout_width="@dimen/divide_picking_words_width"
+        android:layout_height="@dimen/key_height"
+        />
+</merge>

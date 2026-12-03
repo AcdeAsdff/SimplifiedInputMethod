@@ -1,13 +1,18 @@
 package com.linearity.simplifiedinputmethod.keyboardcomponents;
 
+import static com.linearity.simplifiedinputmethod.keyboardcomponents.Utils.getEmptyWeakRef;
+
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.AttributeSet;
+import android.view.KeyEvent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.linearity.simplifiedinputmethod.InputService;
+import com.linearity.simplifiedinputmethod.R;
 import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.UppercaseAffectiveCharacterKeyViewToolKey;
 import com.linearity.simplifiedinputmethod.keyboards.InputMethodKeyboardProvider;
 
@@ -30,8 +35,12 @@ public class BackspaceKey extends UppercaseAffectiveCharacterKeyViewToolKey {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
 
+    protected int getLayoutID(){
+        return R.layout.uppercase_affective_character_key_view_tool_backspace_key;
+    }
     protected final Handler repeatHandler = new Handler(Looper.getMainLooper());
     protected WeakReference<BackspaceKey> backspaceKeyRef = new WeakReference<>(this);
+    protected WeakReference<InputService> serviceRef = getEmptyWeakRef();
     protected final Runnable repeatDeleteRunnable = new Runnable() {
         @Override
         public void run() {
@@ -43,6 +52,12 @@ public class BackspaceKey extends UppercaseAffectiveCharacterKeyViewToolKey {
             var provider = keyboardProviderRef.get();
             if (provider != null) {
                 provider.handleBackspace();
+                repeatHandler.postDelayed(this, 50L);
+            }else {
+                var service = serviceRef.get();
+                if (service != null){
+                    service.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+                }
                 repeatHandler.postDelayed(this, 50L);
             }
         }
@@ -59,6 +74,11 @@ public class BackspaceKey extends UppercaseAffectiveCharacterKeyViewToolKey {
         var keyboardProvider = view.keyboardProviderRef.get();
         if (keyboardProvider != null) {
             keyboardProvider.handleBackspace();
+        }else {
+            var service = view.serviceRef.get();
+            if (service != null){
+                service.sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+            }
         }
     };
     public static final OnLongClickListener BACKSPACE_LONG_CLICK_LISTENER = v -> {

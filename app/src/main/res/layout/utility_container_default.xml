@@ -24,8 +24,7 @@
         android:id="@+id/comma_key"
         android:layout_width="@dimen/utility_key_width"
         android:layout_height="@dimen/key_height"
-        android:background="@color/miku"
-        android:orientation="vertical" />
+        />
 
     <View
         android:layout_width="@dimen/space_between_utility_keys"

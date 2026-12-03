@@ -1,25 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="androidx.recyclerview.widget.RecyclerView"
     android:layout_width="match_parent"
     android:layout_height="@dimen/key_height"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:gravity="center"
     android:layout_gravity="center"
+    android:foregroundGravity="center"
     android:background="@color/miku_a80"
-    android:id="@+id/show_composing_line_scroll"
+    android:id="@+id/picking_word_items"
     android:orientation="horizontal"
+    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
     >
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:layout_gravity="center"
-        android:foregroundGravity="center"
-        android:id="@+id/picking_word_items"
-        android:layout_width="wrap_content"
-        android:layout_height="@dimen/key_height"
-        android:orientation="horizontal"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        >
-
-
-    </androidx.recyclerview.widget.RecyclerView>
-</ScrollView>
+</merge>

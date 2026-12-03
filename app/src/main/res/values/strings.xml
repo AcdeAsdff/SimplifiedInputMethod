@@ -2,4 +2,8 @@
     <string name="app_name">SimplifiedInputMethod</string>
     <string name="settings_title">SimplifiedInputMethod-Settings</string>
     <string name="divide">|</string>
+    <string name="delete_key_text"><![CDATA[<-x]]></string>
+    <string name="return_key_text"><![CDATA[<-]]></string>
+    <string name="comma_key_text">,</string>
+    <string name="comma_key_long_click_hint"><![CDATA[:-)]]></string>
 </resources>

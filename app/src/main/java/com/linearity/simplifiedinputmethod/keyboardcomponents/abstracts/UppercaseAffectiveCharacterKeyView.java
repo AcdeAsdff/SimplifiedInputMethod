@@ -24,15 +24,13 @@ public abstract class UppercaseAffectiveCharacterKeyView extends LinearLayout {
         init(context);
     }
 
-    protected void init(Context context) {
-        setOrientation(HORIZONTAL);
-        LayoutInflater.from(context).inflate(getLayoutID(), this, true);
-        textHints = findViewById(R.id.text_hints);
-    }
-
     public UppercaseAffectiveCharacterKeyView(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
         init(context);
+    }
+    protected void init(Context context) {
+        LayoutInflater.from(context).inflate(getLayoutID(), this, true);
+        textHints = findViewById(R.id.text_hints);
     }
 
     public UppercaseAffectiveCharacterKeyView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {

@@ -49,18 +49,21 @@ public class EnglishInputMethodKeyboardProvider extends InputMethodKeyboardProvi
         initKeys(keyboardLayout);
         needUpdateComposingViews.clear();
         {
-            var composingLine = (LinearLayout) keyboardLayout.findViewById(R.id.show_composing_line);
-            var composingUpdateAffectiveView = new ComposingUpdateAffectiveView(keyboardLayout.getContext());
+            var composingUpdateAffectiveView = (ComposingUpdateAffectiveView) keyboardLayout.findViewById(R.id.show_composing_line);
             needUpdateComposingViews.add(composingUpdateAffectiveView);
-            composingLine.addView(composingUpdateAffectiveView);
         }
         needUpdateRecommendComposingViews.clear();
         {
-            var toolbar_or_text_line = (LinearLayout) keyboardLayout.findViewById(R.id.toolbar_or_text_hint_line);
-            var composingRecommendedWordsUpdateAffectiveView = new ComposingRecommendWordsUpdateAffectiveKeyView(keyboardLayout.getContext());
+            var composingRecommendedWordsUpdateAffectiveView = (ComposingRecommendWordsUpdateAffectiveKeyView) keyboardLayout.findViewById(R.id.text_hint_line);
             composingRecommendedWordsUpdateAffectiveView.setKeyboardProviderRef(selfWeakRef);
             needUpdateRecommendComposingViews.add(composingRecommendedWordsUpdateAffectiveView);
-            toolbar_or_text_line.addView(composingRecommendedWordsUpdateAffectiveView);
+        }
+        {
+            var inputService = getInputService();
+            if (inputService != null){
+                var tool_bar_line = (ViewGroup) keyboardLayout.findViewById(R.id.tool_bar_line);
+                inputService.initToolBarLineInto(tool_bar_line);
+            }
         }
     }
 

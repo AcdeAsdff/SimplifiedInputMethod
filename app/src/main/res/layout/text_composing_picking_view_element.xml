@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="@dimen/key_height"
     android:gravity="center"
     android:layout_gravity="center"
-    android:orientation="horizontal"
-    >
+    android:orientation="horizontal">
 
     <View
         android:layout_width="@dimen/divide_picking_words_width"

@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout"
     android:orientation="horizontal"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:gravity="center"
-    >
+    android:gravity="center">
 
     <View
         android:layout_width="@dimen/key_blank_width"
@@ -15,26 +16,18 @@
         android:layout_width="@dimen/force_add_tool_key_size"
         android:layout_height="@dimen/key_height"
         />
-    <RelativeLayout
-        android:id="@+id/key_view"
+
+    <TextView
+        android:background="@drawable/click_and_not_click_color_magenta"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/text_hints"
+        android:orientation="vertical"
         android:layout_width="@dimen/key_width"
         android:layout_height="@dimen/key_height"
-        android:background="@drawable/click_and_not_click_color_magenta"
-        >
-        <TextView
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:gravity="center"
-            android:id="@+id/text_hints"
-            android:orientation="vertical"
-            android:layout_width="@dimen/key_width"
-            android:layout_height="@dimen/key_height"
-            android:textSize="@dimen/key_text_size"
-            android:textColor="@color/miku"
-            />
-
-    </RelativeLayout>
-
+        android:textSize="@dimen/key_text_size"
+        android:textColor="@color/miku"
+        />
     <View
         android:background="@drawable/click_and_not_click_color_magenta"
         android:layout_width="@dimen/force_add_tool_key_size"
@@ -43,4 +36,4 @@
     <View
         android:layout_width="@dimen/key_blank_width"
         android:layout_height="@dimen/key_height"/>
-</LinearLayout>
+</merge>

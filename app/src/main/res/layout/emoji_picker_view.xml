@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout"
+    android:background="@color/teal_700_a80"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+
+    <com.linearity.simplifiedinputmethod.emojipickerviewcomponents.EmojiPickingView
+        android:id="@+id/emoji_picking_view"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/emoji_picker_height"
+        android:background="@color/teal_700_a80"
+        />
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/key_height"
+        >
+        <com.linearity.simplifiedinputmethod.emojipickerviewcomponents.ReturnFromEmojiPickerKey
+            android:id="@+id/back_key"
+            android:layout_width="@dimen/utility_key_width"
+            android:layout_height="@dimen/key_height"
+            />
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_weight="1"
+            android:id="@+id/emoji_picker_tabs_container"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/key_height"
+            android:layout_gravity="center_horizontal"
+            android:foregroundGravity="center_horizontal"
+            app:layoutManager="com.linearity.simplifiedinputmethod.HorizontalLinearLayoutManager"
+            android:background="@color/teal_700_a80"
+            />
+        <com.linearity.simplifiedinputmethod.keyboardcomponents.BackspaceKey
+            android:id="@+id/delete_key"
+            android:gravity="center"
+            android:layout_width="@dimen/utility_key_width"
+            android:layout_height="@dimen/key_height"
+            />
+    </LinearLayout>
+
+</merge>

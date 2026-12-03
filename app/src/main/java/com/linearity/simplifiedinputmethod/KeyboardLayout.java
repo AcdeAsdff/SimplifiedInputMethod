@@ -4,8 +4,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
-
 public class KeyboardLayout extends LinearLayout {
     public KeyboardLayout(Context context) {
         super(context);

@@ -7,13 +7,13 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.linearity.simplifiedinputmethod.HorizontalLinearLayoutManager;
 import com.linearity.simplifiedinputmethod.R;
 import com.linearity.simplifiedinputmethod.keyboardcomponents.abstracts.IKeyboardProviderRequiredView;
 import com.linearity.simplifiedinputmethod.keyboards.InputMethodKeyboardProvider;
@@ -21,8 +21,7 @@ import com.linearity.simplifiedinputmethod.keyboards.InputMethodKeyboardProvider
 import java.lang.ref.WeakReference;
 import java.util.List;
 
-public class ComposingRecommendWordsUpdateAffectiveKeyView extends ScrollView implements IKeyboardProviderRequiredView {
-    protected RecyclerView wordsCanPickView;
+public class ComposingRecommendWordsUpdateAffectiveKeyView extends RecyclerView implements IKeyboardProviderRequiredView {
 
     public ComposingRecommendWordsUpdateAffectiveKeyView(Context context) {
         super(context);
@@ -39,18 +38,9 @@ public class ComposingRecommendWordsUpdateAffectiveKeyView extends ScrollView im
         init(context);
     }
 
-    public ComposingRecommendWordsUpdateAffectiveKeyView(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        init(context);
-    }
-
     protected void init(Context context) {
         LayoutInflater.from(context).inflate(getLayoutID(), this, true);
-        wordsCanPickView = findViewById(R.id.picking_word_items);
-//        var layoutManager = new LinearLayoutManager(context,HORIZONTAL,false);
-//        wordsCanPickView.setLayoutManager(layoutManager);
-//        wordsCanPickView.addItemDecoration(new DividerItemDecoration(context,DividerItemDecoration.HORIZONTAL));
-//        wordsCanPickView.setItemAnimator(new DefaultItemAnimator());
+        setLayoutManager(new HorizontalLinearLayoutManager(context));
     }
 
     protected int getLayoutID() {
@@ -69,13 +59,13 @@ public class ComposingRecommendWordsUpdateAffectiveKeyView extends ScrollView im
 
     public void setPickableWords(List<? extends CharSequence> words) {
         adapter.setDataSource(words);
-        wordsCanPickView.setAdapter(adapter);
+        this.setAdapter(adapter);
     }
 
     @Override
     public void setKeyboardProviderRef(@NonNull WeakReference<? extends InputMethodKeyboardProvider> keyboardProviderRef) {
         this.adapter.setKeyboardProviderRef(keyboardProviderRef);
-        wordsCanPickView.setAdapter(adapter);
+        this.setAdapter(adapter);
     }
 
     protected PickableWordsAdapter adapter = new PickableWordsAdapter(List.of(),KEYBOARD_PROVIDER_DEFAULT_WEAK_REF);

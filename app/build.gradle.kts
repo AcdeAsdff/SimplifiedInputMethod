@@ -33,8 +33,8 @@ android {
 }
 
 dependencies {
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+//    implementation("it.unimi.dsi:fastutil:8.5.18")
 //    implementation(libs.appcompat)
 //    implementation(libs.material)
 //    testImplementation(libs.junit)
